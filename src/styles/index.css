@@ -1,44 +1,201 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+/* Theme switching flips the raw custom properties below; `@theme inline` makes
+   Tailwind emit the var() reference rather than a frozen copy, which is what
+   lets `bg-surface` follow the active theme. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #f9fafb;
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-overlay: var(--overlay);
 
-  --global-size: 60px; /* Just change this value to resize everything */
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-excellent: var(--excellent);
+  --color-good: var(--good);
+  --color-acceptable: var(--acceptable);
+  --color-questionable: var(--questionable);
+  --color-poor: var(--poor);
+  --color-unacceptable: var(--unacceptable);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+
+  --font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', monospace;
+
+  --radius-card: 0.75rem;
+  --shadow-panel: 0 1px 2px var(--shadow-a), 0 8px 24px -12px var(--shadow-b);
+  --shadow-lift: 0 2px 4px var(--shadow-a), 0 16px 40px -16px var(--shadow-b);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+[data-theme='light'] {
+  --surface: #f6f7f9;
+  --raised: #ffffff;
+  --sunken: #eceef2;
+  --overlay: rgb(15 23 42 / 0.55);
+
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #7c8899;
+
+  --line: #e2e6ec;
+  --line-strong: #cbd3de;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #e8efff;
+  --on-accent: #ffffff;
+
+  --excellent: #15803d;
+  --good: #4d7c0f;
+  --acceptable: #a16207;
+  --questionable: #c2410c;
+  --poor: #b91c1c;
+  --unacceptable: #7f1d1d;
+
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --positive: #15803d;
+  --positive-soft: #f0fdf4;
+
+  --shadow-a: rgb(15 23 42 / 0.06);
+  --shadow-b: rgb(15 23 42 / 0.22);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --surface: #0c1016;
+  --raised: #151b24;
+  --sunken: #090d12;
+  --overlay: rgb(0 0 0 / 0.7);
+
+  --ink: #eef2f7;
+  --muted: #9aa7b8;
+  --subtle: #6b7887;
+
+  --line: #232c38;
+  --line-strong: #33404f;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #16243c;
+  --on-accent: #0a0f16;
+
+  --excellent: #4ade80;
+  --good: #a3e635;
+  --acceptable: #fcd34d;
+  --questionable: #fb923c;
+  --poor: #f87171;
+  --unacceptable: #fca5a5;
+
+  --danger: #f87171;
+  --danger-soft: #2a1416;
+  --positive: #4ade80;
+  --positive-soft: #0d2016;
+
+  --shadow-a: rgb(0 0 0 / 0.4);
+  --shadow-b: rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--surface);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  color: var(--ink);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Digits must align column-to-column in the response matrix and the breakdown
+   tables; proportional figures make variances unreadable. */
+table,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 button {
-  user-select: none;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
   cursor: pointer;
-  transition: transform 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+  font-family: inherit;
 }
 
-button:active {
-  transform: translateY(0.25rem) scaleX(1.1) scaleY(0.9);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* Cells inside a clipping scroll container cannot use an outward outline: the
+   container's rounded edge slices it. Same indicator, drawn inwards. */
+.focus-inset:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
-  a:hover {
-    color: #747bff;
+  to {
+    opacity: 1;
+    transform: none;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s var(--ease-out-soft) both;
+}
+
+.animate-sweep {
+  transform-origin: left;
+  animation: sweep 0.6s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
