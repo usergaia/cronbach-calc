@@ -58,11 +58,6 @@ src/
 Import across features through the barrel (`@/features/result`), never into a
 feature's internals. Inside a feature, use relative paths.
 
-## TODO
-
-- [ ] a raster og:image, since some platforms will not render the SVG
-- [ ] other reliability assessment methods (?)
-
 ## Validation
 
 Verified against existing <a href="https://www.canva.com/design/DAGv_1uZTjU/5WjqaU-uwj2cLHTULlKvFQ/view?utm_content=DAGv_1uZTjU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha097b70846" target="_blank" rel="noopener noreferrer">calculators and references</a> for accuracy testing.
