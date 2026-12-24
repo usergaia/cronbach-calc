@@ -29,8 +29,11 @@ const SCALE = [...BANDS].reverse().map((band, i, all) => ({
 const BandScale = ({ alpha, token }) => {
   const position = Math.min(Math.max(alpha, 0), 1) * 100;
 
+  // Labels are centred on their values, so the inset leaves room for the outer
+  // halves of 0.0 and 1.0. Aligning those two to the track's ends instead would
+  // run 1.0 into 0.9 on narrow screens.
   return (
-    <div className="w-full">
+    <div className="w-full px-2.5">
       <div className="relative">
         <div className="flex h-2 overflow-hidden rounded-full">
           {SCALE.map((band) => (
@@ -52,12 +55,16 @@ const BandScale = ({ alpha, token }) => {
         />
       </div>
 
-      <div className="text-subtle mt-2 flex justify-between font-mono text-[0.65rem]">
-        <span>0.0</span>
-        <span>0.5</span>
-        <span>0.7</span>
-        <span>0.9</span>
-        <span>1.0</span>
+      <div className="text-subtle relative mt-2 h-4 font-mono text-[0.65rem]">
+        {[0, 0.5, 0.7, 0.9, 1].map((value) => (
+          <span
+            key={value}
+            className="absolute -translate-x-1/2"
+            style={{ left: `${value * 100}%` }}
+          >
+            {value.toFixed(1)}
+          </span>
+        ))}
       </div>
     </div>
   );

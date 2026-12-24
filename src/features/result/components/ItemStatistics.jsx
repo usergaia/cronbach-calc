@@ -82,10 +82,13 @@ export function ItemStatistics({
               Item
             </th>
             <th className="border-line text-muted border-b px-3 py-2 text-right font-mono text-xs font-medium tracking-wide uppercase">
-              Mean x̄
+              Mean <span className="normal-case">x̄</span>
             </th>
             <th className="border-line text-muted border-b px-3 py-2 text-right font-mono text-xs font-medium tracking-wide uppercase">
-              Variance σ<sub>i</sub>²
+              Variance{' '}
+              <span className="normal-case">
+                σ<sub>i</sub>²
+              </span>
             </th>
           </tr>
         </thead>
